@@ -36,7 +36,8 @@ android {
 }
 
 dependencies {
-
+// Volley
+    implementation("com.android.volley:volley:1.2.1")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)

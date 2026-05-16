@@ -1,20 +1,51 @@
 package com.example.mytp
 
-import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import android.os.Bundle
+import android.widget.TextView
+import com.android.volley.Request
+import com.android.volley.toolbox.JsonArrayRequest
+import com.android.volley.toolbox.Volley
+import org.json.JSONObject
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+
+        val textView = findViewById<TextView>(R.id.textView)
+        val queue = Volley.newRequestQueue(this)
+        val url = "https://jsonplaceholder.typicode.com/users"
+
+        val jsonArrayRequest = JsonArrayRequest(
+            Request.Method.GET, url, null,
+            { response ->
+                try {
+                    val users = mutableListOf<User>()
+                    for (i in 0 until response.length()) {
+                        val obj = response.getJSONObject(i)
+                        val user = User(
+                            id = obj.getInt("id"),
+                            name = obj.getString("name"),
+                            email = obj.getString("email")
+                        )
+                        users.add(user)
+                    }
+
+                    val text = users.joinToString("\n\n") {
+                        "${it.name} - ${it.email}"
+                    }
+                    textView.text = text
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            },
+            { error ->
+                textView.text = "Erreur: ${error.message}"
+                error.printStackTrace()
+            }
+        )
+
+        queue.add(jsonArrayRequest)
     }
 }
