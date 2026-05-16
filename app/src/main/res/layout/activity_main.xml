@@ -1,14 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp">
 
-    <TextView
-        android:id="@+id/textView"
+    <Button
+        android:id="@+id/btnLoad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Charger Posts (Retrofit)" />
+
+    <Button
+        android:id="@+id/btnLoadVolley"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Charger avec Volley"
+        android:layout_marginTop="8dp" />
+
+    <Button
+        android:id="@+id/btnLoadOkHttp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Charger avec OkHttp"
+        android:layout_marginTop="8dp" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        android:layout_marginTop="8dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:textSize="14sp" />
+        android:layout_marginTop="16dp" />
 
 </LinearLayout>
